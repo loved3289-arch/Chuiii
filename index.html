@@ -1,0 +1,93 @@
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+
+let size = 18;
+let escapeCount = 0;
+const maxEscapes = 5;
+
+const messages = [
+    "Nice try Chuii 😜",
+    "Arre arre 😂",
+    "Running away from Sona? 🙈",
+    "Love is faster than you 💘",
+    "Okay stop! Last chance 😈"
+];
+
+// message text
+const msg = document.createElement("p");
+msg.style.position = "absolute";
+msg.style.top = "-40px";
+msg.style.width = "100%";
+msg.style.textAlign = "center";
+msg.style.fontSize = "18px";
+msg.style.color = "white";
+document.querySelector(".container").appendChild(msg);
+
+// tiny screen shake
+function shake() {
+    document.body.style.transform = "translateX(5px)";
+    setTimeout(()=> document.body.style.transform = "translateX(-5px)", 50);
+    setTimeout(()=> document.body.style.transform = "translateX(0)", 100);
+}
+
+// floating hearts
+function hearts() {
+    const heart = document.createElement("div");
+    heart.innerText = "💖";
+    heart.style.position = "fixed";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "100vh";
+    heart.style.fontSize = "20px";
+    heart.style.animation = "float 3s linear";
+    document.body.appendChild(heart);
+    setTimeout(()=> heart.remove(), 3000);
+}
+
+setInterval(hearts, 300);
+
+// NO runs away
+noBtn.addEventListener("mouseover", () => {
+    shake();
+
+    if (escapeCount < maxEscapes) {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 60);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+
+        size += 10;
+        yesBtn.style.fontSize = size + "px";
+        yesBtn.style.padding = (size/1.3) + "px";
+
+        msg.innerText = messages[escapeCount];
+        escapeCount++;
+    } else {
+        msg.innerText = "You are trapped with love ❤️ Press YES!";
+    }
+});
+
+// YES clicked
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;padding:20px;">
+        <h1>My Valentine Chuii ❤️</h1>
+        <p style="font-size:22px;max-width:420px;">
+        From the first day, you became my favorite person.  
+        Your smile, your voice, your everything means the world to me.  
+        I promise to love you, tease you, protect you  
+        and stay yours forever ❤️
+        </p>
+        <p style="font-size:20px;">Always your Sona 💖</p>
+        <div style="font-size:45px;">💘 💕 💞 💓 💝</div>
+    </div>
+    `;
+});
+</script>
+
+<style>
+@keyframes float {
+    from {transform: translateY(0);}
+    to {transform: translateY(-100vh);}
+}
+</style>
